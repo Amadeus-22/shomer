@@ -32,7 +32,7 @@ internal/scanner   the Scanner interface + trivy, gitleaks
 internal/policy    "fail on severity N" — sees only severities
 internal/runner    runs scanners concurrently, aggregates, sorts
 internal/report    text table + JSON summary + SARIF (output is a separate concern)
-report/            Python: presents the JSON (increment 2)
+report/            mevaser (Python): presents the JSON as a PR-comment report
 ```
 
 ## Run
@@ -71,7 +71,7 @@ even on a failing run (needs `permissions: security-events: write`):
 
 - [x] Core: Scanner interface, Trivy + Gitleaks, policy, concurrent runner, JSON/text report
 - [x] SARIF output for GitHub code scanning (Security tab via the action's `sarif-file`)
-- [ ] Python reporter: Markdown summary + trend, as a PR comment
+- [x] mevaser (Python reporter): Markdown summary + trend, as a PR comment
 - [ ] Checkov scanner (IaC)
 - [ ] Container image signed with cosign (the tool practices what it preaches)
 

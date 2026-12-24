@@ -1,7 +1,7 @@
 [project]
-name = "shomer-report"
+name = "mevaser"
 version = "0.1.0"
-description = "Presents shomer's JSON summary as a Markdown report (presentation only)."
+description = "mevaser (herald): presents shomer's JSON summary as a Markdown PR report (presentation only)."
 requires-python = ">=3.11"
 dependencies = []
 
