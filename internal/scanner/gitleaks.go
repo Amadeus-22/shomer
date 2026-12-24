@@ -4,7 +4,7 @@ import (
 	"context"
 	"encoding/json"
 
-	"github.com/NER-ELOHIM/shomer/internal/finding"
+	"github.com/Amadeus-22/shomer/internal/finding"
 )
 
 func init() { Register(&gitleaksScanner{}) }

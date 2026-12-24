@@ -49,7 +49,7 @@ Exit code is `1` when the policy is breached, `0` otherwise — ready for CI.
 ## In CI
 
 ```yaml
-- uses: NER-ELOHIM/shomer@main
+- uses: Amadeus-22/shomer@main
   with:
     target: .
     fail-on: high
@@ -60,7 +60,7 @@ policy still fails the build; the upload runs regardless, so results are visible
 even on a failing run (needs `permissions: security-events: write`):
 
 ```yaml
-- uses: NER-ELOHIM/shomer@main
+- uses: Amadeus-22/shomer@main
   with:
     target: .
     fail-on: high

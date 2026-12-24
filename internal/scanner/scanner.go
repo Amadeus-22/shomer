@@ -9,7 +9,7 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/NER-ELOHIM/shomer/internal/finding"
+	"github.com/Amadeus-22/shomer/internal/finding"
 )
 
 // Scanner is one security tool behind a common surface.

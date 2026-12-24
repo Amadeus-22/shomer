@@ -10,8 +10,8 @@ import (
 	"io"
 	"sort"
 
-	"github.com/NER-ELOHIM/shomer/internal/finding"
-	"github.com/NER-ELOHIM/shomer/internal/runner"
+	"github.com/Amadeus-22/shomer/internal/finding"
+	"github.com/Amadeus-22/shomer/internal/runner"
 )
 
 // Summary is the JSON shomer emits. Counts are by severity name so a reader

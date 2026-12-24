@@ -3,7 +3,7 @@
 // the pipeline" lives in exactly one place and every scanner is judged alike.
 package policy
 
-import "github.com/NER-ELOHIM/shomer/internal/finding"
+import "github.com/Amadeus-22/shomer/internal/finding"
 
 // Policy is the gate applied to a run's findings.
 type Policy struct {

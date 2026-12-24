@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/NER-ELOHIM/shomer/internal/finding"
-	"github.com/NER-ELOHIM/shomer/internal/scanner"
+	"github.com/Amadeus-22/shomer/internal/finding"
+	"github.com/Amadeus-22/shomer/internal/scanner"
 )
 
 // fake is a runner-local Scanner so these tests do not depend on any real tool.

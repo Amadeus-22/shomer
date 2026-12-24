@@ -27,11 +27,11 @@ runs:
       shell: bash
       run: |
         if [ -n "${{ inputs.sarif-file }}" ]; then
-          go run github.com/NER-ELOHIM/shomer/cmd/shomer@latest \
+          go run github.com/Amadeus-22/shomer/cmd/shomer@latest \
             -target "${{ inputs.target }}" -fail-on "${{ inputs.fail-on }}" \
             -format sarif > "${{ inputs.sarif-file }}"
         else
-          go run github.com/NER-ELOHIM/shomer/cmd/shomer@latest \
+          go run github.com/Amadeus-22/shomer/cmd/shomer@latest \
             -target "${{ inputs.target }}" -fail-on "${{ inputs.fail-on }}" \
             -format "${{ inputs.format }}"
         fi

@@ -3,7 +3,7 @@ package policy
 import (
 	"testing"
 
-	"github.com/NER-ELOHIM/shomer/internal/finding"
+	"github.com/Amadeus-22/shomer/internal/finding"
 )
 
 func sample() []finding.Finding {

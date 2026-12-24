@@ -9,11 +9,11 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/NER-ELOHIM/shomer/internal/finding"
-	"github.com/NER-ELOHIM/shomer/internal/policy"
-	"github.com/NER-ELOHIM/shomer/internal/report"
-	"github.com/NER-ELOHIM/shomer/internal/runner"
-	"github.com/NER-ELOHIM/shomer/internal/scanner"
+	"github.com/Amadeus-22/shomer/internal/finding"
+	"github.com/Amadeus-22/shomer/internal/policy"
+	"github.com/Amadeus-22/shomer/internal/report"
+	"github.com/Amadeus-22/shomer/internal/runner"
+	"github.com/Amadeus-22/shomer/internal/scanner"
 )
 
 func main() {

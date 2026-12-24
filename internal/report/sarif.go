@@ -16,13 +16,13 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/NER-ELOHIM/shomer/internal/finding"
+	"github.com/Amadeus-22/shomer/internal/finding"
 )
 
 // toolVersion is reported as the SARIF driver version. Bump it with releases.
 const toolVersion = "0.1.0"
 
-const informationURI = "https://github.com/NER-ELOHIM/shomer"
+const informationURI = "https://github.com/Amadeus-22/shomer"
 
 // sarifLog is the top-level SARIF document.
 type sarifLog struct {

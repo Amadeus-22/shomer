@@ -8,8 +8,8 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/NER-ELOHIM/shomer/internal/finding"
-	"github.com/NER-ELOHIM/shomer/internal/scanner"
+	"github.com/Amadeus-22/shomer/internal/finding"
+	"github.com/Amadeus-22/shomer/internal/scanner"
 )
 
 // Result is the outcome of one run: every finding, and any scanner that could
