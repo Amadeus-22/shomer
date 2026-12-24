@@ -1,6 +1,20 @@
 package finding
 
-import "testing"
+import (
+	"encoding/json"
+	"testing"
+)
+
+func TestSeverityJSONRoundTrip(t *testing.T) {
+	b, err := json.Marshal(High)
+	if err != nil || string(b) != `"high"` {
+		t.Fatalf("Marshal(High) = %s, %v; want \"high\"", b, err)
+	}
+	var s Severity
+	if err := json.Unmarshal([]byte(`"critical"`), &s); err != nil || s != Critical {
+		t.Fatalf("Unmarshal = %v, %v; want Critical", s, err)
+	}
+}
 
 func TestParseSeverity(t *testing.T) {
 	cases := map[string]Severity{

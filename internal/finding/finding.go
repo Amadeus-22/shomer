@@ -38,6 +38,18 @@ func (s Severity) String() string {
 // is s.AtLeast(High), which is also true for Critical.
 func (s Severity) AtLeast(floor Severity) bool { return s >= floor }
 
+// MarshalJSON writes the severity as its name ("high"), not its ordinal, so the
+// JSON reads the same as the counts map and the mevaser reporter shows words.
+func (s Severity) MarshalJSON() ([]byte, error) {
+	return []byte(`"` + s.String() + `"`), nil
+}
+
+// UnmarshalJSON accepts a severity name, keeping the JSON round-trippable.
+func (s *Severity) UnmarshalJSON(b []byte) error {
+	*s = ParseSeverity(strings.Trim(string(b), `"`))
+	return nil
+}
+
 // ParseSeverity reads a severity name, case-insensitively. An empty or
 // unrecognized value is Unknown, so callers can treat "unset" and "unknown"
 // alike instead of handling a separate error on every lookup.
