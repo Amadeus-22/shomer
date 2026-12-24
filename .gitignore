@@ -1,0 +1,7 @@
+/shomer
+/dist/
+*.sarif
+*.out
+__pycache__/
+*.pyc
+.venv/

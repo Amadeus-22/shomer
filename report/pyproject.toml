@@ -1,0 +1,9 @@
+[project]
+name = "shomer-report"
+version = "0.1.0"
+description = "Presents shomer's JSON summary as a Markdown report (presentation only)."
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["."]
