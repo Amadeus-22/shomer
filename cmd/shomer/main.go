@@ -19,7 +19,7 @@ import (
 func main() {
 	target := flag.String("target", ".", "path to scan")
 	failOn := flag.String("fail-on", "high", "lowest severity that fails the build: low|medium|high|critical, or none")
-	format := flag.String("format", "text", "output format: text|json")
+	format := flag.String("format", "text", "output format: text|json|sarif")
 	flag.Parse()
 
 	gate := policy.Policy{FailOn: finding.ParseSeverity(*failOn)}
@@ -34,6 +34,11 @@ func main() {
 	switch *format {
 	case "json":
 		if err := report.JSON(os.Stdout, summary); err != nil {
+			fmt.Fprintln(os.Stderr, "shomer:", err)
+			os.Exit(2)
+		}
+	case "sarif":
+		if err := report.SARIF(os.Stdout, summary); err != nil {
 			fmt.Fprintln(os.Stderr, "shomer:", err)
 			os.Exit(2)
 		}

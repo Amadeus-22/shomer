@@ -31,7 +31,7 @@ internal/finding   the one normalized Finding shape (DRY)
 internal/scanner   the Scanner interface + trivy, gitleaks
 internal/policy    "fail on severity N" — sees only severities
 internal/runner    runs scanners concurrently, aggregates, sorts
-internal/report    JSON summary + text table (output is a separate concern)
+internal/report    text table + JSON summary + SARIF (output is a separate concern)
 report/            Python: presents the JSON (increment 2)
 ```
 
@@ -41,6 +41,7 @@ report/            Python: presents the JSON (increment 2)
 go build ./cmd/shomer
 ./shomer -target . -fail-on high        # fails if any high/critical finding
 ./shomer -target . -fail-on none -format json
+./shomer -target . -format sarif        # SARIF 2.1.0 for GitHub code scanning
 ```
 
 Exit code is `1` when the policy is breached, `0` otherwise — ready for CI.
@@ -54,10 +55,22 @@ Exit code is `1` when the policy is breached, `0` otherwise — ready for CI.
     fail-on: high
 ```
 
+To publish findings to the repository's **Security** tab, set `sarif-file`. The
+policy still fails the build; the upload runs regardless, so results are visible
+even on a failing run (needs `permissions: security-events: write`):
+
+```yaml
+- uses: NER-ELOHIM/shomer@main
+  with:
+    target: .
+    fail-on: high
+    sarif-file: shomer.sarif
+```
+
 ## Roadmap (built up incrementally)
 
 - [x] Core: Scanner interface, Trivy + Gitleaks, policy, concurrent runner, JSON/text report
-- [ ] SARIF output for GitHub code scanning
+- [x] SARIF output for GitHub code scanning (Security tab via the action's `sarif-file`)
 - [ ] Python reporter: Markdown summary + trend, as a PR comment
 - [ ] Checkov scanner (IaC)
 - [ ] Container image signed with cosign (the tool practices what it preaches)
